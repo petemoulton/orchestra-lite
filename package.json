@@ -1,0 +1,35 @@
+{
+  "name": "orchestra-lite",
+  "version": "0.1.0",
+  "description": "Multi-agent orchestration MVP with observability",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:daemon": "./start-orchestra.sh",
+    "stop:daemon": "sh -c 'LPID=$(cat logs/orchestrator.pid 2>/dev/null || echo \"\"); [ -n \"$LPID\" ] && kill -9 \"$LPID\" 2>/dev/null || true; LPID=$(lsof -t -iTCP:${OBSERVABILITY_PORT:-3770} -sTCP:LISTEN 2>/dev/null || echo \"\"); [ -n \"$LPID\" ] && kill -9 \"$LPID\" 2>/dev/null || true; rm -f logs/orchestrator.pid; echo \"✅ Successfully stopped\"'",
+    "observability": "tsx src/api/server.ts",
+    "test:v2:smoke": "./test-v2-smoke.sh"
+  },
+  "keywords": [
+    "orchestration",
+    "multi-agent",
+    "claude",
+    "anthropic"
+  ],
+  "author": "Pete",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.65.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.19",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3"
+  }
+}
